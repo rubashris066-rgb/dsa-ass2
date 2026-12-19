@@ -1,0 +1,104 @@
+Mini Project – Undo-Redo Text Editor Simulation
+Aim: Create a simple text editor simulation using two stacks to perform Undo and Redo operations.
+Program
+#include <iostream>
+#include <stack>
+#include <string>
+using namespace std;
+class TextEditor {
+    string text;
+    stack<string> undoStack;
+    stack<string> redoStack;
+public:
+    void write(string newText) {
+        undoStack.push(text);
+        text += newText;
+        while (!redoStack.empty())
+            redoStack.pop();
+        cout << "Text Added Successfully\n";
+    }
+    void undo() {
+        if (undoStack.empty()) {
+            cout << "Nothing to Undo\n";
+            return;
+        }
+        redoStack.push(text);
+        text = undoStack.top();
+        undoStack.pop();
+        cout << "Undo Successful\n";
+    }
+    void redo() {
+        if (redoStack.empty()) {
+            cout << "Nothing to Redo\n";
+            return;
+        }
+        undoStack.push(text);
+        text = redoStack.top();
+        redoStack.pop();
+        cout << "Redo Successful\n";
+    }
+    void display() {
+        cout << "Current Text: " << text << endl;
+    }
+};
+int main() {
+    TextEditor editor;
+    int choice;
+    string input;
+    while (true) {
+        cout << "\n--- TEXT EDITOR ---\n";
+        cout << "1. Write Text\n";
+        cout << "2. Undo\n";
+        cout << "3. Redo\n";
+        cout << "4. Display Text\n";
+        cout << "5. Exit\n";
+        cout << "Enter Choice: ";
+        cin >> choice;
+        if (choice == 1) {
+            cout << "Enter Text: ";
+            getline(cin >> ws, input);
+            editor.write(input);
+        }
+        else if (choice == 2) {
+            editor.undo();
+        }
+        else if (choice == 3) {
+            editor.redo();
+        }
+        else if (choice == 4) {
+            editor.display();
+        }
+        else if (choice == 5) {
+            cout << "Thank You\n";
+            break;   
+        }
+        else {
+            cout << "Invalid Choice\n";
+        }
+    }
+    return 0;
+}
+Sample Output:
+--- TEXT EDITOR ---
+1. Write Text
+2. Undo
+3. Redo
+4. Display Text
+5. Exit
+Enter Choice: 1
+Enter Text: Hello
+Text Added Successfully
+Enter Choice: 1
+Enter Text: World
+Text Added Successfully
+Enter Choice: 4
+Current Text: HelloWorld
+Enter Choice: 2
+Undo Successful
+Enter Choice: 4
+Current Text: Hello
+Enter Choice: 3
+Redo Successful
+Enter Choice: 4
+Current Text: HelloWorld
+https://chatgpt.com/s/i_6b26138b53308191b70defb46159d5ba
